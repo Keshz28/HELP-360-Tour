@@ -194,6 +194,7 @@ GameObject:
   m_Component:
   - component: {fileID: 274825015}
   - component: {fileID: 274825014}
+  - component: {fileID: 274825016}
   m_Layer: 0
   m_Name: FloorManager
   m_TagString: Untagged
@@ -238,6 +239,7 @@ MonoBehaviour:
   forwardPlayer: {fileID: 1237816962}
   reversePlayer: {fileID: 644373587}
   scrubController: {fileID: 1237816964}
+  screenFader: {fileID: 1711810612}
   startingFloor: 0
 --- !u!4 &274825015
 Transform:
@@ -254,6 +256,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &274825016
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 274825013}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40f7d2280762547818cc3740baf9589e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FloorSwitchInput
+  floorManager: {fileID: 0}
+  clampAtEnds: 1
+  cooldownSeconds: 0.35
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -777,6 +794,7 @@ GameObject:
   - component: {fileID: 1711810607}
   - component: {fileID: 1711810610}
   - component: {fileID: 1711810611}
+  - component: {fileID: 1711810612}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1024,6 +1042,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EditorLook
   sensitivity: 0.15
+--- !u!114 &1711810612
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1711810605}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2cadf7472ba9049b7999ba9968a5db57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScreenFader
+  fadeSeconds: 0.35
+  holdSeconds: 0.1
+  distance: 0.3
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
