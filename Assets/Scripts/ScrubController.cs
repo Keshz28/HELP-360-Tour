@@ -9,6 +9,8 @@ using UnityEngine.InputSystem;
 /// Left thumbstick back     -> reversed copy of the clip plays (if assigned)
 ///
 /// Keyboard W / S do the same thing in the editor, for testing without a headset.
+///
+/// FloorManager calls OnClipsChanged() after swapping to a different floor.
 /// </summary>
 public class ScrubController : MonoBehaviour
 {
@@ -17,7 +19,7 @@ public class ScrubController : MonoBehaviour
     public VideoPlayer forwardPlayer;
 
     [Tooltip("Optional. The player holding the reversed copy of the same clip. " +
-             "Leave empty until the reversed files exist - pulling back will simply do nothing.")]
+             "Without it, pulling back simply does nothing.")]
     public VideoPlayer reversePlayer;
 
     [Header("Tuning")]
@@ -29,10 +31,10 @@ public class ScrubController : MonoBehaviour
     [Range(0f, 0.5f)]
     public float deadZone = 0.15f;
 
-    // Internal state
     private InputAction scrubAction;
     private bool playingReverse;
     private bool ready;
+    private bool subscribed;
 
     private void Awake()
     {
@@ -48,15 +50,8 @@ public class ScrubController : MonoBehaviour
             .With("Positive", "<Keyboard>/w");
     }
 
-    private void OnEnable()
-    {
-        scrubAction?.Enable();
-    }
-
-    private void OnDisable()
-    {
-        scrubAction?.Disable();
-    }
+    private void OnEnable()  => scrubAction?.Enable();
+    private void OnDisable() => scrubAction?.Disable();
 
     private void Start()
     {
@@ -70,15 +65,47 @@ public class ScrubController : MonoBehaviour
         // We drive playback ourselves, so nothing should auto-play.
         forwardPlayer.playOnAwake = false;
         forwardPlayer.isLooping = false;
-        forwardPlayer.prepareCompleted += OnPrepared;
-        forwardPlayer.Prepare();
 
         if (reversePlayer != null)
         {
             reversePlayer.playOnAwake = false;
             reversePlayer.isLooping = false;
-            reversePlayer.Prepare();
         }
+
+        if (!subscribed)
+        {
+            forwardPlayer.prepareCompleted += OnPrepared;
+            subscribed = true;
+        }
+
+        // Only prepare now if a clip is already sitting there. When a
+        // FloorManager is present it will assign one and call OnClipsChanged.
+        if (forwardPlayer.clip != null)
+            forwardPlayer.Prepare();
+    }
+
+    /// <summary>
+    /// Called after the clips have been swapped for a different floor.
+    /// Resets direction state and re-prepares playback from the start.
+    /// </summary>
+    public void OnClipsChanged()
+    {
+        ready = false;
+        playingReverse = false;
+
+        if (forwardPlayer == null) return;
+
+        if (!subscribed)
+        {
+            forwardPlayer.prepareCompleted += OnPrepared;
+            subscribed = true;
+        }
+
+        if (forwardPlayer.clip != null)
+            forwardPlayer.Prepare();
+
+        if (reversePlayer != null && reversePlayer.clip != null)
+            reversePlayer.Prepare();
     }
 
     private void OnPrepared(VideoPlayer source)
@@ -103,15 +130,13 @@ public class ScrubController : MonoBehaviour
 
         float speed = Mathf.Abs(axis) * maxSpeed;
 
-        if (axis > 0f)
-            DriveForward(speed);
-        else
-            DriveReverse(speed);
+        if (axis > 0f) DriveForward(speed);
+        else           DriveReverse(speed);
     }
 
     private void DriveForward(float speed)
     {
-        if (playingReverse && reversePlayer != null)
+        if (playingReverse && HasReverse)
         {
             // Hand the position back: time in the reversed clip maps to
             // (length - time) in the forward clip.
@@ -128,8 +153,8 @@ public class ScrubController : MonoBehaviour
 
     private void DriveReverse(float speed)
     {
-        // No reversed clip yet - pulling back does nothing rather than erroring.
-        if (reversePlayer == null)
+        // No reversed clip on this floor - pulling back does nothing.
+        if (!HasReverse)
         {
             forwardPlayer.Pause();
             return;
@@ -148,6 +173,8 @@ public class ScrubController : MonoBehaviour
             reversePlayer.Play();
     }
 
+    private bool HasReverse => reversePlayer != null && reversePlayer.clip != null;
+
     private void PauseBoth()
     {
         if (forwardPlayer != null && forwardPlayer.isPlaying)
@@ -159,7 +186,7 @@ public class ScrubController : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (forwardPlayer != null)
+        if (forwardPlayer != null && subscribed)
             forwardPlayer.prepareCompleted -= OnPrepared;
 
         scrubAction?.Dispose();
