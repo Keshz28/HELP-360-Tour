@@ -289,6 +289,7 @@ MonoBehaviour:
   head: {fileID: 0}
   menuRoot: {fileID: 1420872976}
   openAtStart: 0
+  logPlacement: 1
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -1717,6 +1718,7 @@ GameObject:
   - component: {fileID: 1420872979}
   - component: {fileID: 1420872978}
   - component: {fileID: 1420872977}
+  - component: {fileID: 1420872982}
   m_Layer: 5
   m_Name: FloorMenu
   m_TagString: Untagged
@@ -1826,6 +1828,30 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 1.2}
   m_SizeDelta: {x: 1600, y: 900}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1420872982
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1420872976}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33d35d61e177449229afd9507d668c58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuBuilder
+  floorManager: {fileID: 274825014}
+  menuController: {fileID: 274825017}
+  panelColour: {r: 0.09, g: 0.085, b: 0.08, a: 0.96}
+  blueAccent: {r: 0.26, g: 0.67, b: 0.8, a: 1}
+  pinkAccent: {r: 0.91, g: 0.21, b: 0.56, a: 1}
+  textColour: {r: 0.94, g: 0.94, b: 0.92, a: 1}
+  mutedColour: {r: 0.5, g: 0.5, b: 0.49, a: 1}
+  buttonColour: {r: 0.16, g: 0.155, b: 0.15, a: 1}
+  disabledColour: {r: 0.13, g: 0.125, b: 0.12, a: 1}
+  titleSize: 54
+  buttonSize: 40
+  smallSize: 32
 --- !u!1 &1523373124
 GameObject:
   m_ObjectHideFlags: 0
@@ -1908,7 +1934,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1523373127}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 274825014}
+        m_TargetAssemblyTypeName: FloorManager, Assembly-CSharp
+        m_MethodName: GoToFloor
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 3
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1523373127
 MonoBehaviour:
   m_ObjectHideFlags: 0
