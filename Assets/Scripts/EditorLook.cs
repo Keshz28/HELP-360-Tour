@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.XR;
 
 /// <summary>
 /// Mouse look for testing 360 video in the editor without a headset.
@@ -7,6 +8,12 @@ using UnityEngine.InputSystem;
 ///
 /// Does nothing in a real build, and switches itself off the moment a
 /// headset is detected, so it never fights the head tracking.
+///
+/// While active it also disables the Tracked Pose Driver on this camera.
+/// With no headset connected that driver keeps resetting the rotation to
+/// its default every frame, which makes anything reading the camera's
+/// facing direction - such as menu placement - behave as if the view had
+/// never turned.
 ///
 /// Put this on the Main Camera inside the XR rig.
 /// </summary>
@@ -27,6 +34,17 @@ public class EditorLook : MonoBehaviour
             enabled = false;
             return;
         }
+
+#if UNITY_EDITOR
+        // No headset: stop the pose driver from overwriting our rotation.
+        var driver = GetComponent<TrackedPoseDriver>();
+        if (driver != null)
+        {
+            driver.enabled = false;
+            Debug.Log("EditorLook: no headset detected, Tracked Pose Driver disabled for this session. " +
+                      "It is untouched in builds.");
+        }
+#endif
 
         Vector3 e = transform.localEulerAngles;
         yaw = e.y;
