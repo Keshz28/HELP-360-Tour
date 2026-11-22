@@ -216,7 +216,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FloorManager
   floors:
-  - displayName: Ground_Floor
+  - displayName: Ground Floor
     forwardClip: {fileID: 32900000, guid: 2a30e6c288f6745a489be5386618ab49, type: 3}
     reverseClip: {fileID: 32900000, guid: a065d6da619de4c9b98123914c5a73fe, type: 3}
   - displayName: Level 1
