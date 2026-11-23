@@ -206,6 +206,15 @@ GameObject:
   - component: {fileID: 274825027}
   - component: {fileID: 274825026}
   - component: {fileID: 274825025}
+  - component: {fileID: 274825028}
+  - component: {fileID: 274825029}
+  - component: {fileID: 274825030}
+  - component: {fileID: 274825031}
+  - component: {fileID: 274825033}
+  - component: {fileID: 274825032}
+  - component: {fileID: 274825035}
+  - component: {fileID: 274825034}
+  - component: {fileID: 274825036}
   m_Layer: 0
   m_Name: FloorManager
   m_TagString: Untagged
@@ -586,9 +595,9 @@ MonoBehaviour:
   head: {fileID: 1711810606}
   sourceIndex: 11
   destinationIndex: 14
-  junctionSeconds: 28
-  beforeSeconds: 3.5
-  afterSeconds: 1
+  junctionSeconds: 8.6
+  beforeSeconds: 2
+  afterSeconds: 1.5
   useDestinationTime: 0
   destinationTimeSeconds: 0
   promptTitle: Enter Dance Room
@@ -642,6 +651,274 @@ MonoBehaviour:
   useDestinationTime: 0
   destinationTimeSeconds: 0
   promptTitle: Enter Music Room
+  promptDistance: 1.5
+  promptHeightOffset: -0.23
+--- !u!114 &274825028
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 274825013}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 595a9a626b8c046c595e3e781f97fddf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JunctionDebug
+  floorManager: {fileID: 0}
+  logEverySeconds: 1
+--- !u!114 &274825029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 274825013}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e1b1f76c496842439228b8c5b0f2eab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VideoJunction
+  floorManager: {fileID: 0}
+  menuController: {fileID: 0}
+  head: {fileID: 0}
+  sourceIndex: 16
+  destinationIndex: 17
+  junctionSeconds: 4.2
+  beforeSeconds: 1.5
+  afterSeconds: 1.5
+  useDestinationTime: 0
+  destinationTimeSeconds: 0
+  promptTitle: Enter Library L2
+  promptDistance: 1.5
+  promptHeightOffset: -0.23
+--- !u!114 &274825030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 274825013}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2f6d1100e7dc4c278ef254be50e0afc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Minimap
+  floorManager: {fileID: 0}
+  routes:
+  - note: A_1_Walkway
+    locationIndex: 11
+    mapImage: {fileID: 21300000, guid: 34c73d793865e452289f37fa85a33476, type: 3}
+    pathPoints:
+    - {x: 0.36, y: 0.6}
+    - {x: 0.94, y: 0.6}
+  - note: B_1_Walkway
+    locationIndex: 1
+    mapImage: {fileID: 21300000, guid: 34c73d793865e452289f37fa85a33476, type: 3}
+    pathPoints:
+    - {x: 0.315, y: 0.12}
+    - {x: 0.315, y: 0.9}
+  - note: B_2_Walkway
+    locationIndex: 2
+    mapImage: {fileID: 21300000, guid: d3ef83a5948484f0ba54e9970e6cbd38, type: 3}
+    pathPoints:
+    - {x: 0.33, y: 0.1}
+    - {x: 0.33, y: 0.82}
+  - note: A_2_Walkway
+    locationIndex: 12
+    mapImage: {fileID: 21300000, guid: d3ef83a5948484f0ba54e9970e6cbd38, type: 3}
+    pathPoints:
+    - {x: 0.95, y: 0.63}
+    - {x: 0.37, y: 0.63}
+  - note: B_3_Walkway
+    locationIndex: 3
+    mapImage: {fileID: 21300000, guid: a7d395bdc944b455f8f166e645420826, type: 3}
+    pathPoints:
+    - {x: 0.53, y: 0.08}
+    - {x: 0.53, y: 0.85}
+  - note: A_3_Walkway
+    locationIndex: 13
+    mapImage: {fileID: 21300000, guid: a7d395bdc944b455f8f166e645420826, type: 3}
+    pathPoints:
+    - {x: 0.88, y: 0.8}
+    - {x: 0.57, y: 0.8}
+    - {x: 0.57, y: 0.35}
+  - note: B_4_Walkway
+    locationIndex: 4
+    mapImage: {fileID: 21300000, guid: 04133487201434d17abc96eacb6ce054, type: 3}
+    pathPoints:
+    - {x: 0.53, y: 0.08}
+    - {x: 0.53, y: 0.83}
+  - note: B_5_Walkway
+    locationIndex: 5
+    mapImage: {fileID: 21300000, guid: 9e2b9d29f405a478696bb6fb7eba5299, type: 3}
+    pathPoints:
+    - {x: 0.53, y: 0.08}
+    - {x: 0.53, y: 0.83}
+  - note: B_6_Walkway
+    locationIndex: 6
+    mapImage: {fileID: 21300000, guid: 9e2b9d29f405a478696bb6fb7eba5299, type: 3}
+    pathPoints:
+    - {x: 0.53, y: 0.08}
+    - {x: 0.53, y: 0.83}
+  anchor: {fileID: 0}
+  localPosition: {x: 0.85, y: 0.45, z: 1.2}
+  localEuler: {x: 0, y: 0, z: 0}
+  widthMetres: 0.4
+  frameColour: {r: 0.07, g: 0.07, b: 0.08, a: 0.92}
+  dotColour: {r: 0.91, g: 0.21, b: 0.56, a: 1}
+  arrowColour: {r: 0.26, g: 0.67, b: 0.8, a: 1}
+  dotSize: 0.045
+  showTravelArrow: 1
+  logPosition: 0
+--- !u!114 &274825031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 274825013}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e1b1f76c496842439228b8c5b0f2eab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VideoJunction
+  floorManager: {fileID: 274825014}
+  menuController: {fileID: 274825017}
+  head: {fileID: 1711810606}
+  sourceIndex: 14
+  destinationIndex: 11
+  junctionSeconds: 0.5
+  beforeSeconds: 0.5
+  afterSeconds: 0.5
+  useDestinationTime: 1
+  destinationTimeSeconds: 21.5
+  promptTitle: Exit Dance Room
+  promptDistance: 1.5
+  promptHeightOffset: -0.23
+--- !u!114 &274825032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 274825013}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e1b1f76c496842439228b8c5b0f2eab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VideoJunction
+  floorManager: {fileID: 274825014}
+  menuController: {fileID: 274825017}
+  head: {fileID: 1711810606}
+  sourceIndex: 17
+  destinationIndex: 16
+  junctionSeconds: 0.5
+  beforeSeconds: 0.5
+  afterSeconds: 0.5
+  useDestinationTime: 1
+  destinationTimeSeconds: 4.2
+  promptTitle: Exit Library L2
+  promptDistance: 1.5
+  promptHeightOffset: -0.23
+--- !u!114 &274825033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 274825013}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e1b1f76c496842439228b8c5b0f2eab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VideoJunction
+  floorManager: {fileID: 274825014}
+  menuController: {fileID: 274825017}
+  head: {fileID: 1711810606}
+  sourceIndex: 16
+  destinationIndex: 11
+  junctionSeconds: 0.5
+  beforeSeconds: 0.5
+  afterSeconds: 0.5
+  useDestinationTime: 1
+  destinationTimeSeconds: 2.5
+  promptTitle: Exit Library L1
+  promptDistance: 1.5
+  promptHeightOffset: -0.23
+--- !u!114 &274825034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 274825013}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e1b1f76c496842439228b8c5b0f2eab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VideoJunction
+  floorManager: {fileID: 274825014}
+  menuController: {fileID: 274825017}
+  head: {fileID: 1711810606}
+  sourceIndex: 13
+  destinationIndex: 3
+  junctionSeconds: 0.5
+  beforeSeconds: 0.5
+  afterSeconds: 0.5
+  useDestinationTime: 1
+  destinationTimeSeconds: 21.3
+  promptTitle: Exit Roof Garden
+  promptDistance: 1.5
+  promptHeightOffset: -0.23
+--- !u!114 &274825035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 274825013}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e1b1f76c496842439228b8c5b0f2eab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VideoJunction
+  floorManager: {fileID: 274825014}
+  menuController: {fileID: 274825017}
+  head: {fileID: 1711810606}
+  sourceIndex: 3
+  destinationIndex: 13
+  junctionSeconds: 21.3
+  beforeSeconds: 1.5
+  afterSeconds: 1.5
+  useDestinationTime: 0
+  destinationTimeSeconds: 0
+  promptTitle: Enter Roof Garden
+  promptDistance: 1.5
+  promptHeightOffset: -0.23
+--- !u!114 &274825036
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 274825013}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e1b1f76c496842439228b8c5b0f2eab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VideoJunction
+  floorManager: {fileID: 274825014}
+  menuController: {fileID: 274825017}
+  head: {fileID: 1711810606}
+  sourceIndex: 15
+  destinationIndex: 1
+  junctionSeconds: 0.5
+  beforeSeconds: 0.5
+  afterSeconds: 0.5
+  useDestinationTime: 1
+  destinationTimeSeconds: 21
+  promptTitle: Exit Music Room
   promptDistance: 1.5
   promptHeightOffset: -0.23
 --- !u!1 &410087039
